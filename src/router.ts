@@ -9,6 +9,7 @@ export const router = Router({ mergeParams: true });
 
 [
   // Order is important here
+  TYPES.MessagesController,
   TYPES.DocsController,
 ].forEach((id) => {
   const controller = container.get<Controller>(id);

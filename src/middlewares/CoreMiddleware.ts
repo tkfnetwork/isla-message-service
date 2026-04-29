@@ -1,6 +1,6 @@
 import cors from 'cors';
 import type { Handler } from 'express';
-import { json } from 'express';
+import { json, text } from 'express';
 import helmet from 'helmet';
 
 import type { MiddlewareInterface, MiddlewarePosition } from './types';
@@ -22,5 +22,6 @@ export class CoreMiddleware implements MiddlewareInterface {
     }),
     cors(),
     json(),
+    text(),
   ];
 }

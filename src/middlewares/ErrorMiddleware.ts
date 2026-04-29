@@ -23,10 +23,10 @@ export class ErrorMiddleware implements MiddlewareInterface {
     const message =
       err instanceof Error && !(err instanceof StatusError)
         ? ReasonPhrases.INTERNAL_SERVER_ERROR
-        : err.message;
+        : (err.errors ?? err.message);
 
     res.status(statusCode).json({
-      error: isDev ? err.message : message,
+      error: isDev ? message : err.message,
       ...(isDev && {
         stack: err.stack,
       }),
