@@ -10,6 +10,7 @@
     "lint": "eslint --fix",
     "prettier": "prettier --write \"**/*.{ts,tsx,md,css,json}\"",
     "test": "jest",
+    "test:coverage": "jest --coverage && jest-coverage-badges --output ./coverage/badges",
     "generate:openapi-spec": "swagger-jsdoc -d ./src/features/docs/definition.yaml -o ./src/features/docs/openapi-spec.json ./src/**/*Controller.ts",
     "generate:postman": "pnpm generate:openapi-spec && portman -l ./src/features/docs/openapi-spec.json -o ./postman/collection.json -b http://localhost:3008"
   },
@@ -46,6 +47,7 @@
     "factory.ts": "^1.4.2",
     "globals": "^17.5.0",
     "jest": "^30.3.0",
+    "jest-coverage-badges": "^1.1.2",
     "rimraf": "^6.1.3",
     "supertest": "^7.2.2",
     "swagger-jsdoc": "^6.2.8",

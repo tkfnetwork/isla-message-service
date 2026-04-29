@@ -30,3 +30,23 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/ValidationError'
+
+    PatientRecord:
+      type: object
+      required:
+        - fullName
+      properties:
+        fullName:
+          type: object
+          properties:
+            firstName:
+              type: string
+            lastName:
+              type: string
+            middleName:
+              type: string
+        dateOfBirth:
+          type: string
+          format: date
+        primaryCondition:
+          type: string

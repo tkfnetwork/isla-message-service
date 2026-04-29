@@ -8,7 +8,7 @@ export default {
     'node_modules/(?!.*(@inversifyjs|inversify|@scalar|@faker-js)).*',
   ],
   coveragePathIgnorePatterns: ['index.ts', '_mocks'],
-  coverageReporters: ['lcov', 'text', 'cobertura'],
+  coverageReporters: ['lcov', 'text', 'cobertura', 'json-summary'],
   coverageThreshold: {
     global: {
       branches: 80,
