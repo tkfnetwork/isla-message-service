@@ -1,0 +1,32 @@
+openapi: 3.0.0
+info:
+  title: Isla Message Service
+  description: API to handle external message processing
+  version: 1.0.0
+servers:
+  - url: /
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+
+    ValidationError:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: string
+
+    ValidationErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            query:
+              type: array
+              items:
+                $ref: '#/components/schemas/ValidationError'
