@@ -1,10 +1,18 @@
 import z from 'zod';
 
+const optionalString = z
+  .string()
+  .nullish()
+  .transform((value) => value ?? undefined);
+
 export const recordRowValidation = z.object({
-  firstName: z.string().optional(),
-  lastName: z.string().optional(),
-  middleName: z.string().optional(),
-  dateOfBirth: z.coerce.date().optional(),
-  primaryCondition: z.string().optional(),
+  firstName: optionalString,
+  lastName: optionalString,
+  middleName: optionalString,
+  dateOfBirth: z
+    .coerce.date()
+    .nullish()
+    .transform((value) => value ?? undefined),
+  primaryCondition: optionalString,
   raw: z.string().min(2, { error: 'Invalid raw message' }),
 });
