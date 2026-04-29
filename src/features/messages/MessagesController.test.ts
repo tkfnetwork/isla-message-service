@@ -1,29 +1,50 @@
-// import { format } from 'date-fns';
-// import { StatusCodes } from 'http-status-codes';
-// import request from 'supertest';
+import request from 'supertest';
+import { start } from '../../app';
+import { patientRecordFactory } from './_mocks/factories';
+import { createMessage } from './_mocks/factories/message';
+import { StatusCodes } from 'http-status-codes';
 
-// import { start } from '../../app';
+test('/messages creates and returns the correct data', async () => {
+  const expected = patientRecordFactory.build();
 
-describe('GET /asteroids', () => {
-  // it('returns correct response', async () => {
-  //   const mockData = neoObjectBaseFactory.buildList(3);
-  //   const neoFeedMock = {
-  //     near_earth_objects: {
-  //       [format(new Date(), 'yyyy-MM-dd')]: mockData,
-  //     },
-  //     element_count: mockData.length,
-  //   };
-  //   const res = await request(await start(false))
-  //     .post('/asteroids')
-  //     .expect(StatusCodes.OK);
-  //   expect(JSON.parse(res.text)).toEqual({
-  //     data: Object.fromEntries(
-  //       Object.entries(neoFeedMock.near_earth_objects).map(([date, items]) => [
-  //         date,
-  //         items.map(({ links: _, ...item }) => item),
-  //       ])
-  //     ),
-  //     total: neoFeedMock.element_count,
-  //   });
-  // });
+  const message = createMessage({
+    PRS: {
+      dateOfBirth: expected.dateOfBirth
+        ? new Date(expected.dateOfBirth)
+        : undefined,
+      fullName: [
+        expected.fullName.lastName,
+        expected.fullName.firstName,
+        expected.fullName.middleName,
+      ]
+        .filter((v) => !!v)
+        .join('^'),
+    },
+    DET: { primaryCondition: expected.primaryCondition },
+  });
+
+  const app = await start(false);
+
+  // Test incorrect payload
+  await request(app).post('/messages').send({}).expect(StatusCodes.BAD_REQUEST);
+
+  // Test correct payload type with missing data
+  await request(app)
+    .post('/messages')
+    .send('sss')
+    .type('text/plain')
+    .expect(StatusCodes.BAD_REQUEST)
+    .expect((res) => res.body.error === 'Invalid data in row');
+
+  // Test correct payload
+  const postResult = await request(app)
+    .post('/messages')
+    .send(message)
+    .type('text/plain')
+    .expect(StatusCodes.CREATED);
+  expect(JSON.parse(postResult.text)).toEqual(expected);
+
+  // Test data is returned in correct format from db
+  const getResult = await request(app).get('/messages').expect(StatusCodes.OK);
+  expect(JSON.parse(getResult.text)).toEqual([expected]);
 });

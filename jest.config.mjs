@@ -2,9 +2,12 @@
 export default {
   preset: 'ts-jest',
   transform: {
-    '^.+\\.(ts|tsx|js|jsx)$': 'ts-jest',
+    '^.+\\.(ts|js)$': 'ts-jest',
   },
-  coveragePathIgnorePatterns: ['index.ts'],
+  transformIgnorePatterns: [
+    'node_modules/(?!.*(@inversifyjs|inversify|@scalar|@faker-js)).*',
+  ],
+  coveragePathIgnorePatterns: ['index.ts', '_mocks'],
   coverageReporters: ['lcov', 'text', 'cobertura'],
   coverageThreshold: {
     global: {

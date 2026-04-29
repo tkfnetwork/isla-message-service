@@ -86,10 +86,7 @@ export const parseDataFromRow = <
   data?: string[]
 ): Record<Keys, string | undefined> =>
   Object.fromEntries(
-    Object.values(fieldRowMapping[type]).map((key) => [
-      key,
-      data?.at(fieldRowMapping[type].indexOf(key)),
-    ])
+    fieldRowMapping[type].map((key, index) => [key, data?.at(index)])
   ) as Record<Keys, string | undefined>;
 
 /**

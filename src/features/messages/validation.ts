@@ -7,6 +7,16 @@ const hl7Date = z
   .transform((value) => parse(value, 'yyyyMMdd', new Date()))
   .pipe(z.date());
 
+export const patientRecordValidation = z.object({
+  fullName: z.object({
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    middleName: z.string().optional(),
+  }),
+  dateOfBirth: z.string().optional(),
+  primaryCondition: z.string().optional(),
+});
+
 export const dataValidation = z.object({
   [MessageTypeIdentifier.PRS]: z.object({
     fullName: z.string().optional(),

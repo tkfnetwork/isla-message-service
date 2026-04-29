@@ -1,5 +1,6 @@
 import { MessageTypeIdentifier } from './types';
 
+// Maps the message type columns to their column names
 export const fieldRowMapping = {
   [MessageTypeIdentifier.PRS]: [
     'key',

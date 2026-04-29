@@ -7,6 +7,7 @@ import type { Controller } from '../../types';
 import type { MessagesServiceInterface } from './MessagesService';
 import { validate } from '../../middlewares/requestValidation';
 import z from 'zod';
+import { StatusCodes } from 'http-status-codes';
 
 export interface MessagesControllerInterface extends Controller {}
 
@@ -19,8 +20,48 @@ export class MessagesController implements MessagesControllerInterface {
     @inject(TYPES.MessagesService)
     private messagesService: MessagesServiceInterface
   ) {
+    this.router.get('/', this.getRecords);
     this.router.post('/', validate({ body: z.string() }), this.postMessage);
   }
+
+  /**
+   * @openapi
+   * /messages:
+   *   get:
+   *     operationId: getMessages
+   *     summary:
+   *     description:
+   *     tags:
+   *       - Messages
+   *     responses:
+   *       200:
+   *         description: List of patient records
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: array
+   *               items:
+   *                 $ref: '#/components/schemas/PatientRecord'
+   *       500:
+   *         description: Internal Server Error
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/ErrorResponse'
+   */
+  private getRecords = async (
+    _: unknown,
+    res: Response,
+    next: NextFunction
+  ) => {
+    try {
+      const records = this.messagesService.getAll();
+
+      res.json(records);
+    } catch (e) {
+      next(e);
+    }
+  };
 
   /**
    * @openapi
@@ -43,7 +84,7 @@ export class MessagesController implements MessagesControllerInterface {
    *         content:
    *           application/json:
    *             schema:
-   *               type: object
+   *               $ref: '#/components/schemas/PatientRecord'
    *       400:
    *         description: Bad request
    *         content:
@@ -65,7 +106,7 @@ export class MessagesController implements MessagesControllerInterface {
     try {
       const record = this.messagesService.process(req.body);
 
-      res.json(record);
+      res.status(StatusCodes.CREATED).json(record);
     } catch (e) {
       next(e);
     }

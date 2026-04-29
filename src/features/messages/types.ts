@@ -1,18 +1,10 @@
 import z from 'zod';
-import { dataValidation } from './validation';
+import { dataValidation, patientRecordValidation } from './validation';
 
 export type ParsedMessageRows = Partial<z.input<typeof dataValidation>>;
 export type MessageRowsByType = z.infer<typeof dataValidation>;
 
-export type PatientRecord = {
-  fullName: {
-    firstName?: string | undefined;
-    lastName?: string | undefined;
-    middleName?: string | undefined;
-  };
-  dateOfBirth?: string | undefined;
-  primaryCondition?: string | undefined;
-};
+export type PatientRecord = z.infer<typeof patientRecordValidation>;
 
 export const MessageTypeIdentifier = {
   MSG: 'MSG',

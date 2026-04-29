@@ -1,7 +1,7 @@
 import { inject, injectable } from 'inversify';
 import z, { ZodError } from 'zod';
 import { TYPES } from '../../container/TYPES';
-import { BadRequestError } from '../../lib';
+import { BadRequestError, InternalServerError } from '../../lib';
 import type { DatabaseServiceInterface } from '../../services';
 import { RecordRow } from '../../services/db/types';
 import { MessageTypeIdentifier, PatientRecord } from './types';
@@ -45,7 +45,11 @@ export class MessagesService implements MessagesServiceInterface {
         raw: message,
       };
 
-      // const result = this.db.createRecord(row);
+      const result = this.db.createRecord(row);
+
+      if (!result.changes) {
+        throw new InternalServerError('There was a problem saving the record');
+      }
 
       return formatRowToPatientRecord(row);
     } catch (e) {

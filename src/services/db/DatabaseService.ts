@@ -21,7 +21,7 @@ export class DatabaseService implements DatabaseServiceInterface {
             firstName           TEXT,
             middleName          TEXT,
             lastName            TEXT,
-            dateOfBirth         TEXT,
+            dateOfBirth         INTEGER,
             primaryCondition    TEXT,
             raw                 TEXT NOT NULL,
             createdAt           INTEGER NOT NULL
@@ -30,7 +30,10 @@ export class DatabaseService implements DatabaseServiceInterface {
   }
 
   public getRecords = (): RecordRow[] =>
-    this.client.prepare('SELECT * FROM records').all() as RecordRow[];
+    this.client
+      .prepare('SELECT * FROM records')
+      .all()
+      .map((row) => recordRowValidation.parse(row));
 
   public createRecord = (data: RecordRow): StatementResultingChanges => {
     const row = recordRowValidation.parse(data);
@@ -38,7 +41,7 @@ export class DatabaseService implements DatabaseServiceInterface {
     return this.client
       .prepare(
         `
-    INSERT INTO record  (firstName, lastName, middleName, dateOfBirth, primaryCondition, raw, createdAt)
+    INSERT INTO records (firstName, lastName, middleName, dateOfBirth, primaryCondition, raw, createdAt)
     VALUES              (?,?,?,?,?,?,?)
   `
       )
