@@ -7,7 +7,7 @@ export const envValidation = z.object({
     .default('development'),
   API_PORT: z.coerce.number().optional().default(8008),
   LOG_LEVEL: z
-    .enum(['info', 'debug', 'warn', 'error'])
+    .enum(['info', 'debug', 'warn', 'error', 'http'])
     .optional()
-    .default('info'),
+    .default('http'),
 });

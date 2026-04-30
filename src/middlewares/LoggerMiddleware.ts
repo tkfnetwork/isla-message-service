@@ -11,7 +11,7 @@ export class LoggerMiddleware implements MiddlewareInterface {
 
   public handler = morgan(LoggerMiddleware.LOG_FORMAT, {
     stream: {
-      write: (message: string) => logger.info(message.trim()),
+      write: (message: string) => logger.http(message),
     },
   });
 }
